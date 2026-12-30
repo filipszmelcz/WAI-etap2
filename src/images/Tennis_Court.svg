@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1500px"
+	 height="3000px" viewBox="0 0 1500 3000" enable-background="new 0 0 1500 3000" xml:space="preserve">
+<g id="background">
+	<rect id="background_square" fill="#CE925D" width="1500" height="3000"/>
+</g>
+<g id="ground">
+	<g id="baseline_1_">
+		<rect x="206" y="317" fill="#62A35D" width="1087" height="2367"/>
+		<path fill="#FFFFFF" d="M1288,322v2357H211V322H1288 M1298,312H201v2377h1097V312L1298,312z"/>
+	</g>
+	
+		<line id="net_line_1_" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="18" x1="201" y1="1500" x2="1298" y2="1500"/>
+	<g id="service_line_1_">
+		<path fill="#FFFFFF" d="M1161,870v1260H338V870H1161 M1171,860H328v1280h843V860L1171,860z"/>
+	</g>
+	<line id="center_line" fill="none" stroke="#FFFFFF" stroke-width="10" x1="750" y1="2137" x2="750" y2="863"/>
+	<g id="left_double_line">
+		<path fill="#FFFFFF" d="M328,322v2357H211V322H328 M338,312H201v2377h137V312L338,312z"/>
+	</g>
+	<g id="right_double_line">
+		<path fill="#FFFFFF" d="M1288,322v2357h-117V322H1288 M1298,312h-137v2377h137V312L1298,312z"/>
+	</g>
+</g>
+</svg>
