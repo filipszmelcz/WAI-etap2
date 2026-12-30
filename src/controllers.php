@@ -3,83 +3,61 @@ require_once 'business.php';
 require_once 'controller_utils.php';
 
 
-function products(&$model)
+function index(&$model)
 {
-    $products = get_products();
-    $model['products'] = $products;   //M  C  V (html || --- przekierownie do innnej strony-> index.
-  //  $model['comment'] = $komenta;      /// POST  -> Redirect index.php -->  GET index.php 
-    return 'products_view';
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
+        $model['index'] = 'index';
+        return 'index';
+    }
 }
 
-function product(&$model)
+function gallery(&$model)
 {
-    if (!empty($_GET['id'])) {
-        $id = $_GET['id'];
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
+        $model['gallery'] = 'gallery';
+        return 'gallery';
+    }
+}
 
-        if ($product = get_product($id)) {
-            $model['product'] = $product;
-            return 'product_view';
+function image_form(&$model)
+{
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
+        $model['image_form'] = 'image_form';
+        return 'image_form';
+    }
+}
+
+function image_upload(&$model)
+{
+    if($_SERVER['REQUEST_METHOD'] === 'POST'){
+        try{
+            $model['image_file'] = $_FILES['imageInput'];
+            $model['image_title'] = $_POST['image_title'];
+            save_image($model, '../images/');
+            return 'redirect:result';
+        } catch(Throwable $e){
+            $_SESSION['message'] = 'Wystąpił błąd';
+            return 'redirect:result';
         }
+    }else if($_SERVER['REQUEST_METHOD'] === 'GET'){
+        return 'image_form'; 
     }
 
-    http_response_code(404);
-    exit;
 }
-
-function edit(&$model)
+function result(&$model)
 {
-    $product = [
-        'name' => null,
-        'price' => null,
-        'description' => null,
-        '_id' => null
-    ];
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        if (!empty($_POST['name']) &&
-            !empty($_POST['price']) /* && ...*/
-        ) {
-            $id = isset($_POST['id']) ? $_POST['id'] : null;
-
-            $product = [
-                'name' => $_POST['name'],
-                'price' => (int)$_POST['price'],
-                'description' => $_POST['description']
-            ];
-
-            if (save_product($id, $product)) {
-                return 'redirect:products';
-            }
-        }
-    } elseif (!empty($_GET['id'])) {
-        $product = get_product($_GET['id']);
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
+        return 'redirect:image_form';
     }
-
-    $model['product'] = $product;
-
-    return 'edit_view';
 }
-
-function delete(&$model)
+function ranking(&$model)
 {
-    if (!empty($_REQUEST['id'])) {
-        $id = $_REQUEST['id'];
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            delete_product($id);
-            return 'redirect:products';
-
-        } else {
-            if ($product = get_product($id)) {
-                $model['product'] = $product;
-                return 'delete_view';
-            }
-        }
+    if($_SERVER['REQUEST_METHOD'] === 'GET'){
+        $model['ranking'] = 'ranking';
+        return 'ranking';
     }
-
-    http_response_code(404);
-    exit;
 }
+
 
 function cart(&$model)
 {

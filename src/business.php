@@ -18,40 +18,23 @@ function get_db()
     return $db;
 }
 
-function get_products()
+function save_image($model, $directory)
 {
-    $db = get_db();
-    return $db->products->find()->toArray();
-}
+    $imageFile = $model['image_file'];
+    $tmp_path = $imageFile['tmp_name'];
+    $mime = finfo_open(FILEINFO_MIME_TYPE);
+    $mime_type = finfo_file($mime, $tmp_path);
+    finfo_close($mime);
+    if($mime_type === 'image/png'){
+        $extension = 'png';
+    }else if($mime_type === 'image/jpeg'){
+        $extension = 'jpg';
+    }
+    $name = $directory.bin2hex(random_bytes(16)) . '.' . $extension;
+    
 
-function get_products_by_category($cat)
-{
-    $db = get_db();
-    $products = $db->products->find(['cat' => $cat]);
-    return $products;
-}
-
-function get_product($id)
-{
-    $db = get_db();
-    return $db->products->findOne(['_id' => new ObjectID($id)]);
-}
-
-function save_product($id, $product)
-{
-    $db = get_db();
-
-    if ($id == null) {
-        $db->products->insertOne($product);
-    } else {
-        $db->products->replaceOne(['_id' => new ObjectID($id)], $product);
+    if (move_uploaded_file($tmp_path, $name)){
+        return $name;
     }
 
-    return true;
-}
-
-function delete_product($id)
-{
-    $db = get_db();
-    $db->products->deleteOne(['_id' => new ObjectID($id)]);
 }

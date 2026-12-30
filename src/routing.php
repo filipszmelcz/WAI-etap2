@@ -1,12 +1,11 @@
 <?php
 
 $routing = [
-    '/' => 'products',
-    '/products' => 'products',
-    '/view' => 'product',
-    '/edit' => 'edit',
-    '/delete' => 'delete',
+    '/' => 'index',
+    '/index' => 'index',
     '/cart' => 'cart',
-    '/cart/clear' => 'clear_cart',
-    '/cart/add' => 'add_to_cart',
+    '/gallery' => 'gallery',
+    '/ranking' => 'ranking',
+    '/image_upload' => 'image_upload',
+    '/result' => 'image_upload'
 ];

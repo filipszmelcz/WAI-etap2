@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" >
     <title>Galeria | ATP Tour</title>
-    <link href="css/style.css" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
   </head>
   <body id="top">
     <header>
@@ -13,21 +13,10 @@
     </header>
     <nav>
       <ul class="menu">
-        <li><a href="index.html">Strona główna</a></li>
-        <li><a href="ranking.html">Ranking ATP</a></li>
-        <li><a href="zawodnicy.html">Zawodnicy</a></li>
-        <li>
-          <a href="turnieje.html">Turnieje</a>
-          <ul class="submenu">
-            <li><a href="turnieje-szlem.html">Wielki Szlem</a></li>
-            <li><a href="turnieje-masters.html">ATP Masters 1000</a></li>
-            <li><a href="turnieje-500.html">ATP 500</a></li>
-            <li><a href="turnieje-250.html">ATP 250</a></li>
-          </ul>
-        </li>
-        <li><a href="historia.html">Historia ATP</a></li>
-        <li><a href="galeria.html">Galeria</a></li>
-        <li><a href="ankieta.html">Ankieta</a></li>
+        <li><a href="index">Strona główna</a></li>
+        <li><a href="ranking">Ranking ATP</a></li>
+        <li><a href="gallery">Galeria</a></li>
+        <li><a href="image_upload">Dodaj zdjęcie</a></li>
       </ul>
     </nav>
     <main>

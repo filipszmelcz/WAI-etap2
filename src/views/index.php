@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Strona główna | ATP Tour</title>
-    <link href="css/style.css" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
   </head>
   <body id="top">
     <header>
@@ -13,21 +13,10 @@
     </header>
     <nav>
       <ul class="menu">
-        <li><a href="index.html">Strona główna</a></li>
-        <li><a href="ranking.html">Ranking ATP</a></li>
-        <li><a href="zawodnicy.html">Zawodnicy</a></li>
-        <li>
-          <a href="turnieje.html">Turnieje</a>
-          <ul class="submenu">
-            <li><a href="turnieje-szlem.html">Wielki Szlem</a></li>
-            <li><a href="turnieje-masters.html">ATP Masters 1000</a></li>
-            <li><a href="turnieje-500.html">ATP 500</a></li>
-            <li><a href="turnieje-250.html">ATP 250</a></li>
-          </ul>
-        </li>
-        <li><a href="historia.html">Historia ATP</a></li>
-        <li><a href="galeria.html">Galeria</a></li>
-        <li><a href="ankieta.html">Ankieta</a></li>
+        <li><a href="index">Strona główna</a></li>
+        <li><a href="ranking">Ranking ATP</a></li>
+        <li><a href="gallery">Galeria</a></li>
+        <li><a href="image_upload">Dodaj zdjęcie</a></li>
       </ul>
     </nav>
     <main>
@@ -36,10 +25,10 @@
           <h2>Witamy w świecie ATP</h2>
           <p>ATP Tour to cykl męskich turniejów tenisowych, w którym rywalizują najlepsi zawodnicy z całego świata. Sezon obejmuje wiele imprez rozgrywanych na różnych nawierzchniach i w wielu krajach.</p>
           <p>Znajdziesz tu ranking, sylwetki tenisistów oraz informacje o najważniejszych turniejach.</p>
-          <a class="button-link" href="ranking.html">Zobacz ranking ATP</a>
+          <a class="button-link" href="ranking">Zobacz ranking ATP</a>
         </div>
         <figure class="hero-photo">
-          <img src="zdjecia/carlos_alcaraz_serve.jpg" alt="Carlos Alcaraz">
+          <img src="static/images/carlos_alcaraz_serve.jpg" alt="Carlos Alcaraz">
           <figcaption>Tenis zawodowy to rywalizacja na najwyższym poziomie.</figcaption>
         </figure>
       </section>
