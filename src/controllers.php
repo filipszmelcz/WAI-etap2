@@ -31,13 +31,17 @@ function image_upload(&$model)
 {
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
         try{
-            $model['image_file'] = $_FILES['imageInput'];
+            $model['image_file'] = $_FILES['image_input'];
             $model['image_title'] = $_POST['image_title'];
             save_image($model, '../images/');
-            return 'redirect:result';
+            if(isset($model['type_error']) || isset($model['size_error']) || isset($model['type_size_error']) || isset($model['error'])){
+                return 'image_form';
+            }else{
+                return 'redirect:result';  
+            }
         } catch(Throwable $e){
-            $_SESSION['message'] = 'Wystąpił błąd';
-            return 'redirect:result';
+            $model['error'] = 'Wystąpił błąd';
+            return 'image_form';
         }
     }else if($_SERVER['REQUEST_METHOD'] === 'GET'){
         return 'image_form'; 

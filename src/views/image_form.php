@@ -24,12 +24,26 @@
         <h2>Ankieta – ATP Tour</h2>
         <p>Odpowiedz na kilka pytań dotyczących męskiego tenisa zawodowego.</p>
         <form action="image_upload" method="post" enctype="multipart/form-data">
-          <label for="imageInput">Wybierz zdjęcie:</label>
-          <input type="file" id="imageInput" name="imageInput">
+          <label for="image_input">Wybierz zdjęcie:</label>
+          <input type="file" id="image_input" name="image_input">
           <label for="image_title">Tytuł:</label>
-          <input type="text" name="image_title" id="image_title">
+          <input type="text" name="image_title" id="image_title"> <br>
           <button type="submit">Wyślij</button>
           <button type="reset">Wyczyść</button>
+          <?php
+            if(isset($model['type_error'])){
+              echo("<p>".$model['type_error']."</p>");
+            }
+            if(isset($model['size_error'])){
+              echo("<p>".$model['size_error']."</p>");
+            }
+            if(isset($model['type_size_error'])){
+              echo("<p>".$model['type_size_error']."</p>");
+            }
+            if(isset($model['error'])){
+              echo("<p>".$model['error']."</p>");
+            }
+          ?>
         </form>
       </section>
       <p><a href="#top">Wróć na początek strony</a></p>
