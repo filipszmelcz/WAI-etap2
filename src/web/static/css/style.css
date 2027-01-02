@@ -206,64 +206,33 @@ tbody tr:nth-child(even) {
 .gallery {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 30px;
 }
 
 .gallery figure {
-    flex: 1 1 30%;
-    min-width: 0;
+    width: 200;
     margin: 0;
 }
 
 .gallery img {
     display: block;
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
+    width: 200px;
+    height: 125px;
     border-radius: 6px;
-    transition: transform .2s;
 }
 
-.gallery a:hover img {
-    transform: scale(1.03);
+.gallery figcaption h3 {
+    margin-bottom: 0px;
 }
 
-.lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    align-items: center;
-    justify-content: center;
-    padding: 35px;
-    background: rgba(0, 0, 0, .88);
+.gallery figcaption p {
+    margin-top: 0;
 }
-
-.lightbox:target {
+.pagination{
     display: flex;
+    justify-content: center;
+    gap: 10px;
 }
-
-.lightbox img {
-    max-width: min(90vw, 1100px);
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 5px;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 12px;
-    right: 25px;
-    color: white;
-    font-size: 42px;
-    line-height: 1;
-    text-decoration: none;
-}
-
-.lightbox-close:hover {
-    color: #d7e84a;
-}
-
 .court-layout {
     display: flex;
     align-items: center;

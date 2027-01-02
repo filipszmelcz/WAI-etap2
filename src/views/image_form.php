@@ -25,9 +25,11 @@
         <p>Odpowiedz na kilka pytań dotyczących męskiego tenisa zawodowego.</p>
         <form action="image_upload" method="post" enctype="multipart/form-data">
           <label for="image_input">Wybierz zdjęcie:</label>
-          <input type="file" id="image_input" name="image_input">
+          <input type="file" id="image_input" name="image_input"> <br>
           <label for="image_title">Tytuł:</label>
           <input type="text" name="image_title" id="image_title"> <br>
+          <label for="image_author">Autor:</label>
+          <input type="text" name="image_author" id="image_author"> <br>
           <button type="submit">Wyślij</button>
           <button type="reset">Wyczyść</button>
           <?php

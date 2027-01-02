@@ -13,10 +13,18 @@ function index(&$model)
 
 function gallery(&$model)
 {
-    if($_SERVER['REQUEST_METHOD'] === 'GET'){
-        $model['gallery'] = 'gallery';
-        return 'gallery';
+    if(isset($_GET['page'])){
+        $page = $_GET['page'];
+    }else{
+        $page = 1;
     }
+    $pageSize = 8;
+    $totalImages = get_images_count();
+    $totalPages = ceil($totalImages / $pageSize);
+    $model['images'] = get_images($page, $pageSize);
+    $model['page'] = $page;
+    $model['totalPages'] = $totalPages;
+    return 'gallery';
 }
 
 function image_form(&$model)
@@ -33,6 +41,7 @@ function image_upload(&$model)
         try{
             $model['image_file'] = $_FILES['image_input'];
             $model['image_title'] = $_POST['image_title'];
+            $model['image_author'] = $_POST['image_author'];
             save_image($model, '../images/');
             if(isset($model['type_error']) || isset($model['size_error']) || isset($model['type_size_error']) || isset($model['error'])){
                 return 'image_form';
